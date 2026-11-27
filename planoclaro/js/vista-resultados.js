@@ -18,9 +18,14 @@ PC.vista = {
 
   resumenPerfil(tipo, n, rel) {
     const h = PC.h;
-    const partes = tipo === 'movil'
-      ? ['Calculamos que necesitas unos ', h('strong', null, `${n.gb} GB al mes`), ` (${PC.util.explicarGB(n.gb)})${n.intl ? ' y poder usarlo fuera del Perú' : ''}.`]
-      : ['Para tu casa recomendamos al menos ', h('strong', null, `${n.mbps} Mbps`), ` (${PC.util.explicarMbps(n.mbps)})${n.casaGrande ? ' y buen WiFi en varios pisos' : ''}.`];
+    let partes;
+    if (tipo === 'movil') {
+      partes = ['Calculamos que necesitas unos ', h('strong', null, `${n.gb} GB al mes`), ` (${PC.util.explicarGB(n.gb)})${n.intl ? ' y poder usarlo fuera del Perú' : ''}.`];
+    } else if (tipo === 'viaje') {
+      partes = ['Buscamos opciones para un viaje de ', h('strong', null, `${n.dias || 15} días`), ` con al menos ${n.gb || 5} GB${n.compartir ? ' y permiso para compartir datos (hotspot)' : ''}.`];
+    } else {
+      partes = ['Para tu casa recomendamos al menos ', h('strong', null, `${n.mbps} Mbps`), ` (${PC.util.explicarMbps(n.mbps)})${n.casaGrande ? ' y buen WiFi en varios pisos' : ''}.`];
+    }
     if (n.zona === 'provincia') partes.push(' Vives en provincias: confirma la cobertura con tu dirección exacta antes de contratar.');
     if (rel) partes.push(' ', h('strong', { class: 'alerta' }, 'Ningún plan entra en tu presupuesto con ese uso. Te mostramos los más cercanos.'));
     return partes;
@@ -35,6 +40,17 @@ PC.vista = {
         ? 'Permite compartir internet (hotspot) a tu laptop o tablet'
         : 'Recomendado para uso directo en celular';
       return [datos, compartir, ...(p.extras || [])];
+    }
+    if (p.tipo === 'viaje') {
+      return [
+        p.datosIlimitados ? 'Datos ilimitados (sujeto a política de uso justo del operador)' : `${p.gbDatos} GB de datos para tu viaje`,
+        p.duracionDias ? `Vigencia de ${p.duracionDias} días` : 'Vigencia según plan mensual contratado',
+        p.paisesCobertura ? `Cobertura en ${p.paisesCobertura}+ países (${(p.regionesCobertura || []).slice(0, 3).join(', ')})` : null,
+        p.tipoConexion ? `Conexión: ${p.tipoConexion}` : null,
+        p.compartirDatos ? 'Permite compartir internet (hotspot) a tu laptop o tablet' : 'Solo para uso directo en celular (no permite hotspot)',
+        p.activacion ? `Activación: ${p.activacion}` : null,
+        p.costoEquipo ? `Equipo requerido: ${p.costoEquipo}` : null
+      ].filter(Boolean);
     }
     return [
       `${p.velocidadMbps} Mbps por ${p.tecnologia.toLowerCase()}: ${PC.util.explicarMbps(p.velocidadMbps)}`,
@@ -81,29 +97,43 @@ PC.vista = {
     }
     const urlOf = PC.util.urlOficial(p);
 
+    const esViaje = p.tipo === 'viaje';
+    const periodoEtq = esViaje
+      ? (p.duracionDias ? ` por ${p.duracionDias} días` : ' al mes (referencial)')
+      : ' al mes (con IGV)';
+    const notaUSD = esViaje && p.precioUSD > 0 ? ` · aprox. US$ ${p.precioUSD.toFixed(2)}` : '';
+
     return h('article', { class: `plan plan--${o.clave} inclinable`, 'aria-labelledby': tid, dataset: { id: p.id, operador: p.operador } },
       h('div', { class: 'plan__brillo', 'aria-hidden': 'true' }),
       h('div', { class: 'plan__cabeza' },
         h('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem' },
           h('p', { class: 'plan__perfil' }, o.titulo || p.nombre),
-          this.selloIGV()
+          esViaje ? h('span', { class: 'sello--igv' }, PC.icono('mundo'), p.tipoConexion || 'Viaje') : this.selloIGV()
         ),
-        h('h3', { id: tid }, h('span', { class: `chip-operador chip-operador--${p.operador.toLowerCase()}` }, p.operador), ' ', h('span', { class: 'plan__nombre' }, p.nombre))
+        h('h3', { id: tid }, h('span', { class: `chip-operador chip-operador--${p.operador.toLowerCase().replace(/\s+/g, '-')}` }, p.operador), ' ', h('span', { class: 'plan__nombre' }, p.nombre))
       ),
       h('div', { class: 'precio', style: 'margin: .8rem 0;' },
-        h('span', { class: 'precio__etq' }, hayPromo ? 'Precio oferta primeros meses' : 'Tarifa mensual fija'),
+        h('span', { class: 'precio__etq' }, hayPromo ? 'Precio oferta primeros meses' : (esViaje ? 'Costo referencial' : 'Tarifa mensual fija')),
         monto,
-        h('span', { class: 'precio__per' }, ' al mes (con IGV)')
+        h('span', { class: 'precio__per' }, periodoEtq + notaUSD)
       ),
       h('dl', { class: 'recibo' },
-        this.fila(hayPromo ? `Mes 1${p.mesesPromo > 1 ? ' al ' + p.mesesPromo : ''} (promoción)` : 'Todos los meses (precio de siempre)', s(hayPromo ? p.precioPromo : p.precioRegular)),
-        hayPromo ? this.fila(`Desde el mes ${p.mesesPromo + 1} (precio regular)`, s(p.precioRegular), 'fila--fuerte') : null,
-        this.fila('Instalación o activación', instal)
+        esViaje
+          ? [
+              this.fila(p.duracionDias ? `Vigencia (${p.duracionDias} días)` : 'Tarifa mensual', s(p.precioRegular)),
+              p.precioUSD > 0 ? this.fila('Precio oficial en dólares', `US$ ${p.precioUSD.toFixed(2)}`) : null,
+              this.fila('Cobertura', p.paisesCobertura ? `${p.paisesCobertura}+ países` : 'Global')
+            ]
+          : [
+              this.fila(hayPromo ? `Mes 1${p.mesesPromo > 1 ? ' al ' + p.mesesPromo : ''} (promoción)` : 'Todos los meses (precio de siempre)', s(hayPromo ? p.precioPromo : p.precioRegular)),
+              hayPromo ? this.fila(`Desde el mes ${p.mesesPromo + 1} (precio regular)`, s(p.precioRegular), 'fila--fuerte') : null,
+              this.fila('Instalación o activación', instal)
+            ]
       ),
       hayPromo && p.condicionPromo ? h('p', { class: 'precio__cond' }, h('strong', null, 'Condición de la oferta: '), p.condicionPromo) : null,
-      h('div', { class: 'anual' },
+      !esViaje ? h('div', { class: 'anual' },
         h('p', { class: 'anual__fila' }, h('span', null, 'Costo total en 12 meses (con IGV)'), anual),
-        h('p', { class: 'anual__detalle' }, `${c.detalle(p)}. Promedio real: ${s(c.promedioMensual(p))} al mes.`)),
+        h('p', { class: 'anual__detalle' }, `${c.detalle(p)}. Promedio real: ${s(c.promedioMensual(p))} al mes.`)) : null,
       h('h4', null, 'Qué incluye (sin letra chiquita)'),
       h('ul', { class: 'incluye' }, this.queIncluye(p).map(x => h('li', null, x))),
       p.tipo === 'hogar' && n && n.casaGrande && !p.incluyeMesh ? h('p', { class: 'nota-plan' }, h('strong', null, 'Consejo para tu casa: '), 'Es amplia/de varios pisos. Pregunta si el operador te cobra alquiler mensual por repetidor WiFi.') : null,
@@ -132,11 +162,17 @@ PC.vista = {
                 h('li', null, 'Los planes postpago más económicos para estudiantes parten desde S/ 29.90 al mes.'),
                 h('li', null, 'Si necesitas más de 30 GB para compartir a tu laptop, el rango sugerido es de S/ 39.90 a S/ 55.00 al mes.')
               ]
-            : [
-                h('li', null, 'Prueba ampliando el presupuesto: los planes de fibra óptica hogar parten desde S/ 45.00 al mes.'),
-                h('li', null, 'Revisa si los operadores regionales (WOW, MiFibra, Win) tienen cobertura en tu distrito.'),
-                h('li', null, 'Para casas familiares de 4 o más personas recomendamos al menos 100 a 200 Mbps.')
-              ]
+            : (tipo === 'viaje'
+              ? [
+                  h('li', null, 'Elige «Todas» en empresas para comparar Pillofon, Holafly, Airalo, Nomad, Starlink y Roaming.'),
+                  h('li', null, 'Las eSIM económicas para viajes cortos parten desde S/ 29.00 (1 GB / 7 días).'),
+                  h('li', null, 'Para zonas remotas sin señal celular, revisa Starlink o Entel Direct to Cell.')
+                ]
+              : [
+                  h('li', null, 'Prueba ampliando el presupuesto: los planes de fibra óptica hogar parten desde S/ 45.00 al mes.'),
+                  h('li', null, 'Revisa si los operadores regionales (WOW, MiFibra, Win) tienen cobertura en tu distrito.'),
+                  h('li', null, 'Para casas familiares de 4 o más personas recomendamos al menos 100 a 200 Mbps.')
+                ])
         )
       ),
       h('div', { class: 'sin-resultados__acciones' },
@@ -154,6 +190,9 @@ PC.vista = {
       if (p.tipo === 'movil') {
         if (p.gbAltaVelocidad == null) return ['Sin tope publicado, pero hay uso justo: no permite revender ni descargas masivas. ', sello(p.verificacion.velocidadTrasConsumo)];
         return [`Al gastar ${p.gbAltaVelocidad} GB, ${p.datosIlimitados ? 'sigues navegando, pero lento' : 'se corta o te cobran extra'}. Qué tan lento: `, sello(p.verificacion.velocidadTrasConsumo)];
+      }
+      if (p.tipo === 'viaje') {
+        return [p.datosIlimitados ? 'Datos ilimitados con política de uso justo (en horas pico la velocidad puede reducirse). ' : `Incluye ${p.gbDatos} GB para ${p.duracionDias || 30} días. `, p.compartirDatos ? 'Permite hotspot.' : 'No permite compartir internet (hotspot).'];
       }
       return [p.topeGB ? `Tope de ${p.topeGB} GB; luego va muy lento. ` : 'Sin tope de uso. ',
         p.velocidadMinimaGarantizada ? `Velocidad mínima garantizada: ${p.velocidadMinimaGarantizada} de lo contratado.` : ['Velocidad mínima garantizada: ', sello('no_verificado')]];
@@ -185,6 +224,13 @@ PC.vista = {
   montarBarraFiltros(tipo, catalogoBase) {
     const contenedor = document.getElementById('barra-filtros');
     if (!contenedor) return;
+
+    // Sincronizar chips de tipo de servicio
+    contenedor.querySelectorAll('[data-filtro-tipo]').forEach(b => {
+      const activo = b.dataset.filtroTipo === tipo;
+      b.classList.toggle('filtro-chip--activo', activo);
+      b.setAttribute('aria-pressed', String(activo));
+    });
 
     // Extraer operadores únicos disponibles para este tipo de servicio
     const operadores = ['todos', ...new Set(catalogoBase.map(p => p.operador))];
@@ -228,6 +274,22 @@ PC.vista = {
     if (!contenedor.dataset.listened) {
       contenedor.dataset.listened = '1';
       contenedor.addEventListener('click', e => {
+        const btnTipo = e.target.closest('[data-filtro-tipo]');
+        if (btnTipo) {
+          const nuevoTipo = btnTipo.dataset.filtroTipo;
+          if (nuevoTipo && nuevoTipo !== this.ultimoTipo) {
+            PC.estado.tipo = nuevoTipo;
+            this.render(nuevoTipo, {
+              necesidad: { gb: 30, mbps: 100, dias: 15 },
+              presupuestoRelajado: false,
+              opciones: [],
+              descartados: [],
+              esCatalogoDirecto: true
+            });
+          }
+          return;
+        }
+
         const btnOp = e.target.closest('[data-filtro-op]');
         if (btnOp) {
           this.filtroActual.operador = btnOp.dataset.filtroOp;
@@ -277,7 +339,7 @@ PC.vista = {
 
     if (f.busqueda) {
       filtrados = filtrados.filter(p => {
-        const texto = `${p.operador} ${p.nombre} ${p.gbAltaVelocidad || ''} ${p.velocidadMbps || ''} ${(p.extras || []).join(' ')}`.toLowerCase();
+        const texto = `${p.operador} ${p.nombre} ${p.gbAltaVelocidad || p.gbDatos || ''} ${p.velocidadMbps || ''} ${p.tipoConexion || ''} ${(p.regionesCobertura || []).join(' ')} ${(p.extras || []).join(' ')}`.toLowerCase();
         return texto.includes(f.busqueda);
       });
     }
@@ -289,10 +351,13 @@ PC.vista = {
       filtrados.sort((a, b) => (b.precioPromo || b.precioRegular) - (a.precioPromo || a.precioRegular));
     } else if (f.orden === 'gigas-desc') {
       filtrados.sort((a, b) => {
-        const vA = a.gbAltaVelocidad || a.velocidadMbps || 0;
-        const vB = b.gbAltaVelocidad || b.velocidadMbps || 0;
+        const vA = a.gbAltaVelocidad || a.gbDatos || a.velocidadMbps || (a.datosIlimitados ? 9999 : 0);
+        const vB = b.gbAltaVelocidad || b.gbDatos || b.velocidadMbps || (b.datosIlimitados ? 9999 : 0);
         return vB - vA;
       });
+    } else if (f.orden === 'recomendados' && res && Array.isArray(res.opciones) && res.opciones.length && !res.esCatalogoDirecto) {
+      const idsRec = new Map(res.opciones.map((o, idx) => [o.plan.id, idx]));
+      filtrados.sort((a, b) => (idsRec.has(a.id) ? idsRec.get(a.id) : 999) - (idsRec.has(b.id) ? idsRec.get(b.id) : 999));
     }
 
     if (contador) {
@@ -349,18 +414,29 @@ PC.vista = {
   },
 
   render(tipo, res) {
+    if (this.ultimoTipo !== tipo) {
+      this.filtroActual = { busqueda: '', operador: 'todos', precioMax: 0, orden: 'recomendados' };
+      const inp = document.getElementById('filtro-buscar'); if (inp) inp.value = '';
+    }
     this.ultimoTipo = tipo;
+    if (document.body) document.body.dataset.servicioActivo = tipo || '';
     const catalogoTotal = PC.estado.catalogo || [];
     this.ultimosDatos = { tipo, res, catalogoTotal };
 
     // Actualizar miga de pan y título
+    const nombresTipo = {
+      movil: 'Planes Celular (Postpago/Prepago)',
+      hogar: 'Internet para mi Casa (Fibra)',
+      viaje: 'Internet para Viajar (eSIM / Satelital / Roaming)'
+    };
+    const nombresCortos = { movil: 'celular', hogar: 'hogar', viaje: 'viajes' };
     const migaServicio = document.getElementById('miga-servicio');
-    if (migaServicio) migaServicio.textContent = tipo === 'movil' ? 'Planes Celular (Postpago/Prepago)' : 'Internet para mi Casa (Fibra)';
+    if (migaServicio) migaServicio.textContent = nombresTipo[tipo] || 'Planes';
 
     const h1 = document.getElementById('t-resultados');
-    if (h1) h1.textContent = res.esCatalogoDirecto ? `Catálogo de planes para ${tipo === 'movil' ? 'celular' : 'hogar'}` : 'Tus opciones recomendadas';
+    if (h1) h1.textContent = res.esCatalogoDirecto ? `Catálogo de planes para ${nombresCortos[tipo] || tipo}` : 'Tus opciones recomendadas';
 
-    PC.vaciar(document.getElementById('resumen-perfil'), this.resumenPerfil(tipo, res.necesidad || { gb: 30, mbps: 100 }, res.presupuestoRelajado));
+    PC.vaciar(document.getElementById('resumen-perfil'), this.resumenPerfil(tipo, res.necesidad || { gb: 30, mbps: 100, dias: 15 }, res.presupuestoRelajado));
 
     this.montarBarraFiltros(tipo, catalogoTotal.filter(p => p.tipo === tipo));
     this.aplicarFiltrosYRender();

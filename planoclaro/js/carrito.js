@@ -39,17 +39,31 @@ PC.carrito = {
         (() => { const b = h('button', { type: 'button', class: 'boton boton--primario', dataset: { ir: 'inicio' } }, 'Buscar planes'); return b; })()));
       return;
     }
-    const cap = p => p.tipo === 'movil' ? (p.gbAltaVelocidad == null ? Infinity : p.gbAltaVelocidad) : p.velocidadMbps;
-    const filas = [
-      { t: 'Pagas al inicio', v: p => p.precioPromo ?? p.precioRegular, f: s, mejor: 'min' },
-      { t: 'Precio de siempre (después de la oferta)', v: p => p.precioRegular, f: s, mejor: 'min' },
-      { t: 'Meses de oferta', v: p => p.precioPromo != null ? p.mesesPromo : 0, f: v => v ? `${v} ${PC.util.plural(v, 'mes', 'meses')}` : 'Sin oferta' },
-      { t: 'Total en 12 meses', v: p => c.anual(p), f: s, mejor: 'min', barra: true },
-      { t: planes[0].tipo === 'movil' ? 'Datos rápidos al mes' : 'Velocidad', v: cap, f: v => planes[0].tipo === 'movil' ? (v === Infinity ? 'Sin límite' : v + ' GB') : v + ' Mbps', mejor: 'max', barra: true },
-      { t: 'Instalación', v: p => typeof p.costoInstalacion === 'number' ? p.costoInstalacion : null, f: v => v == null ? 'No publicado' : s(v), mejor: 'min' },
-      { t: 'Permanencia', v: p => p.permanencia || 'No publicada', f: v => v },
-      { t: 'Precio verificado', v: p => p.verificacion.precio, f: v => (PC.ETIQUETAS_VERIF[v] || {}).corto || v }
-    ];
+    const tipoComp = planes[0].tipo;
+    const cap = p => p.tipo === 'movil'
+      ? (p.gbAltaVelocidad == null ? Infinity : p.gbAltaVelocidad)
+      : (p.tipo === 'viaje' ? (p.datosIlimitados || p.gbDatos == null ? Infinity : p.gbDatos) : p.velocidadMbps);
+    const filas = tipoComp === 'viaje'
+      ? [
+          { t: 'Precio referencial (con IGV)', v: p => p.precioRegular, f: s, mejor: 'min', barra: true },
+          { t: 'Precio oficial en USD', v: p => p.precioUSD || 0, f: v => v > 0 ? `US$ ${Number(v).toFixed(2)}` : 'Incluido en plan', mejor: 'min' },
+          { t: 'Vigencia', v: p => p.duracionDias || 30, f: v => `${v} días`, mejor: 'max' },
+          { t: 'Datos incluidos', v: cap, f: v => v === Infinity ? 'Ilimitados (uso justo)' : `${v} GB`, mejor: 'max', barra: true },
+          { t: 'Cobertura', v: p => p.paisesCobertura || 0, f: v => v ? `${v}+ países` : 'Según plan', mejor: 'max' },
+          { t: 'Tecnología', v: p => p.tipoConexion || 'eSIM', f: v => v },
+          { t: 'Permite compartir (hotspot)', v: p => p.compartirDatos ? 'Sí' : 'No', f: v => v },
+          { t: 'Precio verificado', v: p => p.verificacion.precio, f: v => (PC.ETIQUETAS_VERIF[v] || {}).corto || v }
+        ]
+      : [
+          { t: 'Pagas al inicio', v: p => p.precioPromo ?? p.precioRegular, f: s, mejor: 'min' },
+          { t: 'Precio de siempre (después de la oferta)', v: p => p.precioRegular, f: s, mejor: 'min' },
+          { t: 'Meses de oferta', v: p => p.precioPromo != null ? p.mesesPromo : 0, f: v => v ? `${v} ${PC.util.plural(v, 'mes', 'meses')}` : 'Sin oferta' },
+          { t: 'Total en 12 meses', v: p => c.anual(p), f: s, mejor: 'min', barra: true },
+          { t: tipoComp === 'movil' ? 'Datos rápidos al mes' : 'Velocidad', v: cap, f: v => tipoComp === 'movil' ? (v === Infinity ? 'Sin límite' : v + ' GB') : v + ' Mbps', mejor: 'max', barra: true },
+          { t: 'Instalación', v: p => typeof p.costoInstalacion === 'number' ? p.costoInstalacion : null, f: v => v == null ? 'No publicado' : s(v), mejor: 'min' },
+          { t: 'Permanencia', v: p => p.permanencia || 'No publicada', f: v => v },
+          { t: 'Precio verificado', v: p => p.verificacion.precio, f: v => (PC.ETIQUETAS_VERIF[v] || {}).corto || v }
+        ];
     const tabla = h('table', { class: 'tabla tabla--comparar' },
       h('caption', null, 'Comparación de planes. Las filas marcadas «Cambia» tienen valores distintos; «Mejor» señala el valor más conveniente.'),
       h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Concepto'), planes.map(p => {

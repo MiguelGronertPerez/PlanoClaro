@@ -39,6 +39,8 @@
     <nav class="nav" aria-label="Principal">
       <button type="button" class="nav__btn" data-ir="catalogo-directo">Planes</button>
       <button type="button" class="nav__btn" data-ir="comparar"><span>Comparar</span> <span class="nav__cuenta" id="carrito-n" aria-label="planes en el comparador">0</span></button>
+      <button type="button" class="nav__btn" data-ir="destinos">Destinos</button>
+      <button type="button" class="nav__btn" data-ir="hospedajes">Hospedajes</button>
       <button type="button" class="nav__btn" data-ir="ahorro">Ahorro</button>
       <button type="button" class="nav__btn" data-ir="reclamos">Reclamos</button>
       <button type="button" class="nav__btn" data-ir="medidor">Medidor</button>
@@ -107,6 +109,24 @@
             <span class="servicio__icono" data-icono="casa" aria-hidden="true"></span>
             <span class="servicio__titulo">Internet para mi casa</span>
             <span class="servicio__texto">Claro, Movistar, Entel, Bitel, Win, WOW, MiFibra y FiberPro</span>
+            <span class="servicio__flecha" data-icono="flecha" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="servicio inclinable" data-servicio="viaje">
+            <span class="servicio__icono" data-icono="avion" aria-hidden="true"></span>
+            <span class="servicio__titulo">Internet para viajar</span>
+            <span class="servicio__texto">Pillofon, Holafly, Airalo, Nomad, Starlink y Roaming</span>
+            <span class="servicio__flecha" data-icono="flecha" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="servicio inclinable" data-ir="destinos">
+            <span class="servicio__icono" data-icono="mapa" aria-hidden="true"></span>
+            <span class="servicio__titulo">Destinos del Perú</span>
+            <span class="servicio__texto">8 destinos con costos de transporte y entradas</span>
+            <span class="servicio__flecha" data-icono="flecha" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="servicio inclinable" data-ir="hospedajes">
+            <span class="servicio__icono" data-icono="hotel" aria-hidden="true"></span>
+            <span class="servicio__titulo">Hospedajes peruanos</span>
+            <span class="servicio__texto">Desde S/ 35 hasta lodges 5 estrellas exclusivos</span>
             <span class="servicio__flecha" data-icono="flecha" aria-hidden="true"></span>
           </button>
         </div>
@@ -201,6 +221,12 @@
         <input type="search" id="filtro-buscar" class="barra-filtros__input" placeholder="🔍 Buscar por operador, plan o gigas (ej. Claro 30 GB, Entel, Win, WOW)...">
       </div>
       <div class="barra-filtros__grupos">
+        <div class="filtro-chip-grupo" id="grupo-servicio" role="group" aria-label="Cambiar tipo de servicio">
+          <span class="filtro-chip-etq">Servicio:</span>
+          <button type="button" class="filtro-chip filtro-chip--activo" data-filtro-tipo="movil" aria-pressed="true">Celular</button>
+          <button type="button" class="filtro-chip" data-filtro-tipo="hogar" aria-pressed="false">Hogar</button>
+          <button type="button" class="filtro-chip" data-filtro-tipo="viaje" aria-pressed="false">Viaje (eSIM / Satelital)</button>
+        </div>
         <div class="filtro-chip-grupo" id="grupo-operadores" role="group" aria-label="Filtrar por empresa">
           <span class="filtro-chip-etq">Empresa:</span>
           <!-- chips dinámicos inyectados por vista-resultados.js -->
@@ -268,7 +294,7 @@
         <h3>Medición Real de Gigas sin Suposiciones</h3>
         <p>Tu propio dispositivo Android o iPhone registra el consumo exacto de los últimos 30 días para recomendarte un plan a tu medida.</p>
       </div>
-      <div class="banner-modulo-visual__grafico" aria-hidden="true">📊</div>
+      <div class="banner-modulo-visual__grafico" data-icono="señal" aria-hidden="true"></div>
     </div>
     <h1 id="t-medidor" class="titulo-vista" tabindex="-1">Mide cuántos GB usas de verdad</h1>
     <p class="intro">Tu celular ya lo sabe. Sigue los pasos, anota el número del último mes y lo usamos para recomendarte.</p>
@@ -282,7 +308,7 @@
         <h3>Proyección de Ahorro y Detección de Cobros Ocultos</h3>
         <p>Compara tu recibo actual con las tarifas reguladas de PlanoClaro. Identificamos cobros indebidos de routers, seguros o tarifas infladas.</p>
       </div>
-      <div class="banner-modulo-visual__grafico" aria-hidden="true">💡</div>
+      <div class="banner-modulo-visual__grafico" data-icono="billetera" aria-hidden="true"></div>
     </div>
     <h1 id="t-ahorro" class="titulo-vista" tabindex="-1">Calculadora de ahorro real</h1>
     <p class="intro">Compara lo que pagas en tu recibo mensual frente a las tarifas de PlanoClaro. Detecta cargos indebidos de routers o seguros y proyecta tu ahorro a 12 meses.</p>
@@ -296,7 +322,7 @@
         <h3>Tus Derechos Respaldados por la Ley Peruana</h3>
         <p>Genera cartas y solicitudes formales amparadas en la Ley 31207 y resoluciones de OSIPTEL para exigir el 70 % de velocidad o dar de baja en 5 días.</p>
       </div>
-      <div class="banner-modulo-visual__grafico" aria-hidden="true">⚖️</div>
+      <div class="banner-modulo-visual__grafico" data-icono="documento" aria-hidden="true"></div>
     </div>
     <h1 id="t-reclamos" class="titulo-vista" tabindex="-1">Reclamos y solicitudes OSIPTEL</h1>
     <p class="intro">Genera solicitudes formales con la base legal peruana (Ley 31207 y TUO de OSIPTEL) para pedir la baja en 5 días hábiles o reclamar si no te garantizan el 70 % de velocidad.</p>
@@ -328,6 +354,34 @@
     <h1 id="t-admin" class="titulo-vista" tabindex="-1">Panel de administración</h1>
     <p class="intro">Panel de gestión y administración del catálogo de planes de telecomunicaciones.</p>
     <div id="admin"></div>
+  </section>
+
+  <!-- DESTINOS TURÍSTICOS -->
+  <section id="vista-destinos" class="vista contenedor" hidden aria-labelledby="t-destinos">
+    <div class="banner-modulo-visual">
+      <div class="banner-modulo-visual__txt">
+        <h3>Destinos del Perú · Costos reales y guía de viaje</h3>
+        <p>Desde Machu Picchu hasta la Amazonía: entradas, transporte y mejores épocas para viajar. Datos verificados.</p>
+      </div>
+      <div class="banner-modulo-visual__grafico" data-icono="mapa" aria-hidden="true"></div>
+    </div>
+    <h1 id="t-destinos" class="titulo-vista" tabindex="-1">Destinos turísticos del Perú</h1>
+    <p class="intro">Compara atracciones, costos de entradas y transporte para elegir el destino que más te conviene.</p>
+    <div id="destinos"></div>
+  </section>
+
+  <!-- HOSPEDAJES -->
+  <section id="vista-hospedajes" class="vista contenedor" hidden aria-labelledby="t-hospedajes">
+    <div class="banner-modulo-visual">
+      <div class="banner-modulo-visual__txt">
+        <h3>Hospedajes peruanos · Del más económico al más exclusivo</h3>
+        <p>Hostales mochileros, hoteles boutique, lodges en la selva y el Titicaca. Empresas peruanas con precios en soles.</p>
+      </div>
+      <div class="banner-modulo-visual__grafico" data-icono="hotel" aria-hidden="true"></div>
+    </div>
+    <h1 id="t-hospedajes" class="titulo-vista" tabindex="-1">Hospedajes en el Perú</h1>
+    <p class="intro">De S/ 35 a más de S/ 2 800 por noche. Filtra por rango de precio, ciudad y tipo. Todas empresas con operación peruana.</p>
+    <div id="hospedajes"></div>
   </section>
 </main>
 
@@ -374,12 +428,13 @@
     </div>
     <div>
       <p>Precios en soles (S/) con IGV, consultados el 20/10/2026. Cambian cada mes y dependen de la cobertura en tu distrito: confirma con el operador y en el <a href="https://serviciosweb.osiptel.gob.pe/ConsultaSIRT/" target="_blank" rel="noopener noreferrer">SIRT de OSIPTEL<span class="sr-only"> (se abre en otra pestaña)</span></a> antes de contratar.</p>
-      <p class="pie__enlaces"><button type="button" class="enlace" data-ir="encuesta">Satisfacción y reseñas</button> · <button type="button" class="enlace" data-ir="ahorro">Calculadora de ahorro</button> · <button type="button" class="enlace" data-ir="reclamos">Reclamos OSIPTEL</button> · <button type="button" class="enlace" data-ir="glosario">Glosario claro</button> · <button type="button" class="enlace" data-ir="metricas">Métricas UX</button> · <button type="button" class="enlace" data-ir="admin">Administración</button></p>
+      <p class="pie__enlaces"><button type="button" class="enlace" data-ir="encuesta">Satisfacción y reseñas</button> · <button type="button" class="enlace" data-ir="ahorro">Calculadora de ahorro</button> · <button type="button" class="enlace" data-ir="reclamos">Reclamos OSIPTEL</button> · <button type="button" class="enlace" data-ir="destinos">Destinos del Perú</button> · <button type="button" class="enlace" data-ir="hospedajes">Hospedajes</button> · <button type="button" class="enlace" data-ir="glosario">Glosario claro</button> · <button type="button" class="enlace" data-ir="metricas">Métricas UX</button> · <button type="button" class="enlace" data-ir="admin">Administración</button></p>
     </div>
   </div>
 </footer>
 
 <script src="data/planes.js" defer></script>
+<script src="data/turismo.js" defer></script>
 <script src="js/firebase-config.js" defer></script>
 <script src="js/utilidades.js" defer></script>
 <script src="js/iconos.js" defer></script>
@@ -404,6 +459,8 @@
 <script src="js/asistente.js" defer></script>
 <script src="js/sus.js" defer></script>
 <script src="js/admin.js" defer></script>
+<script src="js/destinos.js" defer></script>
+<script src="js/hospedajes.js" defer></script>
 <script src="js/escena.js" defer></script>
 <script src="js/fibra3d.js" defer></script>
 <script src="js/app.js" defer></script>

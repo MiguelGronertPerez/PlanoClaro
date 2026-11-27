@@ -30,21 +30,45 @@ PC.cuestionario = {
     this.actualizarBotones(); this.actualizarProgreso();
   },
   preguntaActual() { return PC.PREGUNTAS[this.tipo][this.paso]; },
+  esVisible(q, r) {
+    if (!q || !q._solo_si) return true;
+    const val = r[q._solo_si.pregunta];
+    return Array.isArray(q._solo_si.valores) && q._solo_si.valores.includes(val);
+  },
+  indicesVisibles(r) {
+    const resp = r || this.leerTodos();
+    return PC.PREGUNTAS[this.tipo].map((q, i) => (this.esVisible(q, resp) ? i : -1)).filter(i => i >= 0);
+  },
+  actualizarNumeracion(visibles) {
+    const qs = PC.PREGUNTAS[this.tipo];
+    visibles.forEach((idx, pos) => {
+      const span = document.querySelector(`#q-${qs[idx].id} .pregunta__num`);
+      if (span) span.textContent = `Pregunta ${pos + 1} de ${visibles.length}`;
+    });
+  },
   alElegir(el) {
     this.limpiarError(el.name); this.actualizarProgreso(); PC.sonido.tocar('elegir');
     const q = this.preguntaActual();
     clearTimeout(this.temporizador);
+    const visibles = this.indicesVisibles();
+    const posActual = visibles.indexOf(this.paso);
     // Variante A: avanza sola en preguntas de una respuesta (tras un breve instante para ver lo elegido).
-    if (this.variante === 'A' && !q.multiple && q.id === el.name && this.paso < PC.PREGUNTAS[this.tipo].length - 1) {
-      this.temporizador = setTimeout(() => this.ir(this.paso + 1), 320);
+    if (this.variante === 'A' && !q.multiple && q.id === el.name && posActual >= 0 && posActual < visibles.length - 1) {
+      this.temporizador = setTimeout(() => this.ir(visibles[posActual + 1]), 320);
     }
   },
   ir(n, enfocarError) {
     const qs = PC.PREGUNTAS[this.tipo];
     if (n < 0 || n >= qs.length || n === this.paso) return;
-    const viejo = document.getElementById('q-' + qs[this.paso].id), nuevo = document.getElementById('q-' + qs[n].id);
+    const resp = this.leerTodos();
     const adelante = n > this.paso;
-    this.paso = n;
+    let destinoIdx = n;
+    while (destinoIdx >= 0 && destinoIdx < qs.length && !this.esVisible(qs[destinoIdx], resp)) {
+      destinoIdx += adelante ? 1 : -1;
+    }
+    if (destinoIdx < 0 || destinoIdx >= qs.length || destinoIdx === this.paso) return;
+    const viejo = document.getElementById('q-' + qs[this.paso].id), nuevo = document.getElementById('q-' + qs[destinoIdx].id);
+    this.paso = destinoIdx;
     viejo.hidden = true; nuevo.hidden = false;
     nuevo.classList.remove('entra-der', 'entra-izq'); void nuevo.offsetWidth;
     nuevo.classList.add(adelante ? 'entra-der' : 'entra-izq');
@@ -53,23 +77,27 @@ PC.cuestionario = {
     // El foco va a la nueva pregunta para lectores de pantalla y teclado.
     const destino = enfocarError ? nuevo.querySelector('input') : nuevo.querySelector('legend');
     if (destino) { if (!destino.hasAttribute('tabindex') && destino.tagName === 'LEGEND') destino.setAttribute('tabindex', '-1'); destino.focus({ preventScroll: true }); }
-    PC.metricas.registrar('paso', { n });
+    PC.metricas.registrar('paso', { n: destinoIdx });
   },
   siguiente() {
     const q = this.preguntaActual(), r = this.leer();
     const falta = q.multiple ? !(r[q.id] && r[q.id].length) : !r[q.id];
     if (falta) { this.mostrarErrores([{ id: q.id, texto: q.multiple ? 'Marca al menos una opción para seguir.' : 'Elige una opción para seguir.', pregunta: q.texto }], true); return; }
-    this.ir(this.paso + 1);
+    const visibles = this.indicesVisibles(r);
+    const pos = visibles.indexOf(this.paso);
+    if (pos >= 0 && pos < visibles.length - 1) this.ir(visibles[pos + 1]);
   },
   actualizarBotones() {
-    const total = PC.PREGUNTAS[this.tipo].length, ultimo = this.paso === total - 1;
-    document.getElementById('btn-anterior').hidden = this.paso === 0;
-    document.getElementById('btn-volver').hidden = this.paso !== 0;
+    const visibles = this.indicesVisibles();
+    const pos = visibles.indexOf(this.paso);
+    const primero = pos <= 0, ultimo = pos >= visibles.length - 1;
+    document.getElementById('btn-anterior').hidden = primero;
+    document.getElementById('btn-volver').hidden = !primero;
     const q = this.preguntaActual();
     document.getElementById('btn-siguiente').hidden = ultimo || (this.variante === 'A' && !q.multiple && !this.leer()[q.id]);
     document.getElementById('btn-enviar').hidden = !ultimo;
   },
-  leer() {
+  leerTodos() {
     const f = document.getElementById('form-cuestionario');
     const r = {};
     PC.PREGUNTAS[this.tipo].forEach(q => {
@@ -79,8 +107,18 @@ PC.cuestionario = {
     });
     return r;
   },
+  leer() {
+    const todos = this.leerTodos();
+    const r = {};
+    PC.PREGUNTAS[this.tipo].forEach(q => {
+      if (this.esVisible(q, todos)) r[q.id] = todos[q.id];
+    });
+    return r;
+  },
   validar(r) {
-    return PC.PREGUNTAS[this.tipo].filter(q => q.multiple ? !(r[q.id] && r[q.id].length) : !r[q.id])
+    return PC.PREGUNTAS[this.tipo]
+      .filter(q => this.esVisible(q, r))
+      .filter(q => q.multiple ? !(r[q.id] && r[q.id].length) : !r[q.id])
       .map(q => ({ id: q.id, texto: q.multiple ? 'Marca al menos una opción.' : 'Elige una opción.', pregunta: q.texto }));
   },
   mostrarErrores(errores, soloPaso) {
@@ -109,8 +147,11 @@ PC.cuestionario = {
     const q = document.getElementById('q-' + id); if (q) q.classList.remove('pregunta--error');
   },
   actualizarProgreso() {
-    const r = this.leer(); const total = PC.PREGUNTAS[this.tipo].length;
+    const r = this.leer();
+    const visibles = this.indicesVisibles(r);
+    const total = visibles.length;
     const hechas = total - this.validar(r).length;
+    this.actualizarNumeracion(visibles);
     document.getElementById('progreso-barra').style.transform = `scaleX(${hechas / total})`;
     document.getElementById('progreso-texto').textContent = `${hechas} de ${total} preguntas respondidas`;
     if (hechas === total) document.getElementById('resumen-errores').hidden = true;

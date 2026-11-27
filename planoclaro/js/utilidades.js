@@ -24,10 +24,28 @@ PC.util = {
     const a = document.createElement('a'); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   },
-  operadorWeb: { Claro: 'https://www.claro.com.pe/', Movistar: 'https://www.movistar.com.pe/', Entel: 'https://www.entel.pe/', Bitel: 'https://bitel.com.pe/', Win: 'https://win.pe/', WOW: 'https://wowperu.pe/', MiFibra: 'https://www.mifibra.pe/', FiberPro: 'https://fiberpro.com.pe/' },
+  operadorWeb: {
+    Claro: 'https://www.claro.com.pe/',
+    'Claro Perú': 'https://www.claro.com.pe/personas/beneficios/movil/cobertura-internacional/',
+    Movistar: 'https://www.movistar.com.pe/',
+    Entel: 'https://www.entel.pe/',
+    'Entel Perú': 'https://www.entel.pe/planes/postpago',
+    Bitel: 'https://bitel.com.pe/',
+    Win: 'https://win.pe/',
+    WOW: 'https://wowperu.pe/',
+    MiFibra: 'https://www.mifibra.pe/',
+    FiberPro: 'https://fiberpro.com.pe/',
+    Pillofon: 'https://pillofon.com/',
+    Holafly: 'https://holafly.com/',
+    Airalo: 'https://www.airalo.com/',
+    Nomad: 'https://www.getnomad.app/',
+    Starlink: 'https://www.starlink.com/plans'
+  },
   /* Enlace de contratación: primera fuente que sea del dominio del operador; si no, su web principal. */
   urlOficial(p) {
-    const base = this.operadorWeb[p.operador]; if (!base) return null;
+    const segura = (p.fuentes || []).map(u => this.urlSegura(u)).find(Boolean) || null;
+    const base = this.operadorWeb[p.operador];
+    if (!base) return segura;
     const dom = this.dominio(base);
     const f = (p.fuentes || []).map(u => this.urlSegura(u)).find(u => u && this.dominio(u).endsWith(dom.replace(/^www\./, '')));
     return f || base;

@@ -1,4 +1,4 @@
-// Generado por scripts/generar_datos.py. Permite abrir index.html sin servidor (file://).
+// Generado a partir de data/planes.json. Permite abrir index.html sin servidor (file://).
 window.PLANOCLARO_DATA = {
  "version": "avance-2",
  "fechaConsulta": "2026-10-20",
@@ -1508,6 +1508,395 @@ window.PLANOCLARO_DATA = {
     "precio": "oficial",
     "instalacion": "oficial",
     "permanencia": "no_verificado"
+   }
+  }
+ ],
+ "planesViaje": [
+  {
+   "id": "pillofon-1g-7d",
+   "tipo": "viaje",
+   "operador": "Pillofon",
+   "nombre": "eSIM 1 GB · 7 días",
+   "categoria": "esim",
+   "descripcion": "eSIM internacional para más de 130 países. Cómprala antes de viajar desde tu celular.",
+   "precioPEN": 29.0,
+   "precioUSD": 7.99,
+   "monedaOficial": "USD",
+   "duracionDias": 7,
+   "gbDatos": 1,
+   "paisesCobertura": 130,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Instantánea desde la app",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": false,
+   "notas": "Ideal para viajes cortos o uso básico de mapas y WhatsApp. Sin contrato ni SIM física.",
+   "fuentes": [
+    "https://pillofon.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "pillofon-5g-30d",
+   "tipo": "viaje",
+   "operador": "Pillofon",
+   "nombre": "eSIM 5 GB · 30 días",
+   "categoria": "esim",
+   "descripcion": "eSIM internacional para más de 130 países. Cobertura en América, Europa y Asia.",
+   "precioPEN": 89.0,
+   "precioUSD": 24.99,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": 5,
+   "paisesCobertura": 130,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Instantánea desde la app",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": true,
+   "notas": "Recomendado para viajes de trabajo o vacaciones de un mes. Se puede pagar en PEN.",
+   "fuentes": [
+    "https://pillofon.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "holafly-ilim-15d",
+   "tipo": "viaje",
+   "operador": "Holafly",
+   "nombre": "eSIM Datos Ilimitados · 15 días",
+   "categoria": "esim",
+   "descripcion": "Datos ilimitados en más de 170 países. Sin tope de GB, solo limitación de velocidad tras uso intensivo.",
+   "precioPEN": 150.0,
+   "precioUSD": 42.0,
+   "monedaOficial": "USD",
+   "duracionDias": 15,
+   "gbDatos": null,
+   "datosIlimitados": true,
+   "paisesCobertura": 170,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica",
+    "Oceanía",
+    "África"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Instantánea por email (QR)",
+   "incluyeLlamadas": false,
+   "incluye5G": true,
+   "compartirDatos": false,
+   "notas": "Tras consumo intensivo la velocidad puede bajar. No permite hotspot (compartir datos). Amplia cobertura global.",
+   "fuentes": [
+    "https://holafly.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "holafly-ilim-30d",
+   "tipo": "viaje",
+   "operador": "Holafly",
+   "nombre": "eSIM Datos Ilimitados · 30 días",
+   "categoria": "esim",
+   "descripcion": "Datos ilimitados en más de 170 países por un mes. Perfecto para nómadas digitales y viajes largos.",
+   "precioPEN": 243.0,
+   "precioUSD": 67.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": null,
+   "datosIlimitados": true,
+   "paisesCobertura": 170,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica",
+    "Oceanía",
+    "África"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Instantánea por email (QR)",
+   "incluyeLlamadas": false,
+   "incluye5G": true,
+   "compartirDatos": false,
+   "notas": "La opción más popular para viajeros frecuentes. Velocidad puede reducirse en horas pico.",
+   "fuentes": [
+    "https://holafly.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "airalo-3g-30d",
+   "tipo": "viaje",
+   "operador": "Airalo",
+   "nombre": "eSIM 3 GB · 30 días",
+   "categoria": "esim",
+   "descripcion": "eSIM del marketplace más grande del mundo. Planes desde S/ 15. Compatible con más de 200 países.",
+   "precioPEN": 55.0,
+   "precioUSD": 15.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": 3,
+   "paisesCobertura": 200,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica",
+    "Oceanía",
+    "África",
+    "Medio Oriente"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Desde la app Airalo (QR)",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": true,
+   "notas": "Marketplace de eSIMs: compara entre muchos operadores locales. Precio referencial del plan 'Discover+' global. Precio real varía por país destino.",
+   "fuentes": [
+    "https://www.airalo.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "secundaria"
+   }
+  },
+  {
+   "id": "airalo-10g-30d",
+   "tipo": "viaje",
+   "operador": "Airalo",
+   "nombre": "eSIM 10 GB · 30 días",
+   "categoria": "esim",
+   "descripcion": "Plan regional o global de 10 GB por mes. Permite tethering (compartir datos a laptop o tablet).",
+   "precioPEN": 128.0,
+   "precioUSD": 35.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": 10,
+   "paisesCobertura": 200,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica",
+    "Oceanía",
+    "África"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Desde la app Airalo (QR)",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": true,
+   "notas": "Ideal para trabajar en remoto viajando. El precio varía según el país de destino; este es el plan 'Discover+' global.",
+   "fuentes": [
+    "https://www.airalo.com"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "secundaria"
+   }
+  },
+  {
+   "id": "nomad-5g-30d",
+   "tipo": "viaje",
+   "operador": "Nomad",
+   "nombre": "eSIM 5 GB · 30 días",
+   "categoria": "esim",
+   "descripcion": "eSIM para más de 130 países. Permite compartir datos (hotspot). App sencilla y sin suscripción.",
+   "precioPEN": 95.0,
+   "precioUSD": 26.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": 5,
+   "paisesCobertura": 130,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Asia",
+    "Norteamérica"
+   ],
+   "tipoConexion": "eSIM",
+   "activacion": "Instantánea desde la app Nomad",
+   "incluyeLlamadas": false,
+   "incluye5G": true,
+   "compartirDatos": true,
+   "notas": "Destaca por permitir hotspot. Incluye soporte 24/7 y datos que no caducan si no se activan.",
+   "fuentes": [
+    "https://www.getnomad.app"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "starlink-movil-basico",
+   "tipo": "viaje",
+   "operador": "Starlink",
+   "nombre": "Mobile (Básico) · mensual",
+   "categoria": "satelital",
+   "descripcion": "Internet satelital móvil desde cualquier lugar del mundo, incluso en zonas sin cobertura celular. Requiere antena Starlink.",
+   "precioPEN": 183.0,
+   "precioUSD": 50.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": null,
+   "datosIlimitados": true,
+   "paisesCobertura": 100,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Norteamérica",
+    "Oceanía",
+    "África",
+    "Asia"
+   ],
+   "tipoConexion": "Satelital (Starlink LEO)",
+   "activacion": "Requiere antena Starlink (costo adicional ~S/ 1 100)",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": true,
+   "velocidadMbpsBajada": 100,
+   "velocidadMbpsSubida": 10,
+   "latenciaMs": 40,
+   "costoEquipo": "Antena Starlink ~USD 299 (pago único)",
+   "notas": "La opción 'Mobile' permite usar la antena en cualquier país compatible. Velocidad limitada en este plan (hasta 1 Mbps en 'Móvil Básico'); el plan 'Mobile Priority' (USD 150+/mes) es más rápido. Ideal para zonas rurales sin señal.",
+   "fuentes": [
+    "https://www.starlink.com/plans"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "starlink-movil-priority",
+   "tipo": "viaje",
+   "operador": "Starlink",
+   "nombre": "Mobile Priority 50 GB · mensual",
+   "categoria": "satelital",
+   "descripcion": "Internet satelital de alta prioridad. 50 GB a velocidad completa (~100 Mbps), luego velocidad reducida. Perfecto para nómadas que trabajan remotamente desde cualquier país.",
+   "precioPEN": 548.0,
+   "precioUSD": 150.0,
+   "monedaOficial": "USD",
+   "duracionDias": 30,
+   "gbDatos": 50,
+   "datosIlimitados": true,
+   "paisesCobertura": 100,
+   "regionesCobertura": [
+    "América Latina",
+    "Europa",
+    "Norteamérica",
+    "Oceanía"
+   ],
+   "tipoConexion": "Satelital (Starlink LEO)",
+   "activacion": "Requiere antena Starlink (costo adicional ~S/ 1 100)",
+   "incluyeLlamadas": false,
+   "incluye5G": false,
+   "compartirDatos": true,
+   "velocidadMbpsBajada": 100,
+   "velocidadMbpsSubida": 20,
+   "latenciaMs": 40,
+   "costoEquipo": "Antena Starlink ~USD 299 (pago único)",
+   "notas": "Tras consumir 50 GB a máxima velocidad, baja a 1 Mbps. Puedes comprar GB adicionales. Requiere configurar 'portability' en la cuenta de Starlink para usar en otros países.",
+   "fuentes": [
+    "https://www.starlink.com/plans"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "claro-roaming-basico",
+   "tipo": "viaje",
+   "operador": "Claro Perú",
+   "nombre": "Roaming Internacional Básico",
+   "categoria": "roaming",
+   "descripcion": "Activa el roaming de tu plan Claro peruano para usarlo en viajes. Incluido en planes Max Ilimitado.",
+   "precioPEN": 0,
+   "precioUSD": 0,
+   "monedaOficial": "PEN",
+   "duracionDias": null,
+   "gbDatos": 3.5,
+   "paisesCobertura": 17,
+   "regionesCobertura": [
+    "América Latina",
+    "EE.UU.",
+    "Canadá"
+   ],
+   "tipoConexion": "Roaming (red local del país)",
+   "activacion": "Incluido en plan Max Ilimitado 69.90; activar en app Mi Claro",
+   "incluyeLlamadas": true,
+   "minutosLlamadas": 350,
+   "incluye5G": false,
+   "compartirDatos": false,
+   "notas": "Disponible en el plan Max Ilimitado S/ 69.90. Fuera de esa cuota se cobra por MB adicional. Confirma cobertura por país en la web de Claro antes de viajar.",
+   "fuentes": [
+    "https://www.claro.com.pe/personas/beneficios/movil/cobertura-internacional/"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "oficial"
+   }
+  },
+  {
+   "id": "entel-roaming-dtc",
+   "tipo": "viaje",
+   "operador": "Entel Perú",
+   "nombre": "Roaming + Direct to Cell (Starlink)",
+   "categoria": "roaming",
+   "descripcion": "Entel activa cobertura satelital Direct to Cell de Starlink en zonas sin red terrestre. Disponible en el plan Power Ilim 99.90.",
+   "precioPEN": 99.9,
+   "precioUSD": 27.4,
+   "monedaOficial": "PEN",
+   "duracionDias": 30,
+   "gbDatos": null,
+   "datosIlimitados": true,
+   "paisesCobertura": 50,
+   "regionesCobertura": [
+    "América Latina",
+    "EE.UU.",
+    "Canadá",
+    "Zonas sin cobertura celular"
+   ],
+   "tipoConexion": "Roaming + Satelital Direct to Cell",
+   "activacion": "Al contratar el plan Power Ilim 99.90 de Entel",
+   "incluyeLlamadas": true,
+   "incluye5G": false,
+   "compartirDatos": false,
+   "notas": "El primero en Perú en ofrecer cobertura satelital directa al celular sin antena adicional. Funciona en barcos, montañas y zonas rurales donde no hay señal. Con portabilidad: 50% de dscto. por 6 meses.",
+   "fuentes": [
+    "https://www.entel.pe/planes/postpago"
+   ],
+   "fechaConsulta": "2026-11-01",
+   "verificacion": {
+    "precio": "secundaria"
    }
   }
  ]

@@ -2,15 +2,18 @@
 (function () {
   const estado = { catalogo: [], original: [], origen: '', tipo: null, respuestas: {}, gbMedido: null, inicioMs: 0 };
   PC.estado = estado;
-  const vistas = ['inicio', 'cuestionario', 'resultados', 'comparar', 'cuenta', 'medidor', 'ahorro', 'reclamos', 'glosario', 'encuesta', 'metricas', 'admin'];
+  const vistas = ['inicio', 'cuestionario', 'resultados', 'comparar', 'cuenta', 'medidor', 'ahorro', 'reclamos', 'glosario', 'encuesta', 'metricas', 'admin', 'destinos', 'hospedajes'];
   const render = { comparar: () => PC.carrito.render(estado.catalogo), cuenta: () => PC.cuenta.render(estado.catalogo), medidor: () => PC.medidor.render(),
     ahorro: () => PC.ahorro.render(estado.catalogo), reclamos: () => PC.reclamos.render(), glosario: () => PC.glosario.render(),
-    encuesta: () => PC.sus.render(), metricas: () => PC.metricas.render(), admin: () => PC.admin.render(estado) };
+    encuesta: () => PC.sus.render(), metricas: () => PC.metricas.render(), admin: () => PC.admin.render(estado),
+    destinos: () => PC.destinos && PC.destinos.render(),
+    hospedajes: () => PC.hospedajes && PC.hospedajes.render() };
   function mostrar(nombre, foco) {
     if (!vistas.includes(nombre)) nombre = 'inicio';
     if (render[nombre]) render[nombre]();
     vistas.forEach(v => { document.getElementById('vista-' + v).hidden = v !== nombre; });
     document.body.dataset.vista = nombre;
+    document.body.dataset.servicioActivo = (nombre === 'cuestionario' || nombre === 'resultados') ? (estado.tipo || '') : '';
     document.querySelectorAll('.nav__btn[data-ir]').forEach(b => b.toggleAttribute('aria-current', b.dataset.ir === nombre));
     const sec = document.getElementById('vista-' + nombre);
     sec.classList.remove('vista--entra'); void sec.offsetWidth; sec.classList.add('vista--entra');
@@ -26,7 +29,12 @@
   function iniciarCuestionario(tipo) {
     if (estado.tipo !== tipo) estado.respuestas = {};
     estado.tipo = tipo; estado.inicioMs = performance.now();
-    document.getElementById('t-cuestionario').textContent = tipo === 'movil' ? 'Cuéntanos cómo usas tu celular' : 'Cuéntanos cómo usan internet en tu casa';
+    const titulos = {
+      movil: 'Cuéntanos cómo usas tu celular',
+      hogar: 'Cuéntanos cómo usan internet en tu casa',
+      viaje: 'Cuéntanos sobre tu viaje y conectividad'
+    };
+    document.getElementById('t-cuestionario').textContent = titulos[tipo] || 'Cuéntanos cómo usas internet';
     const aviso = document.getElementById('aviso-medido');
     aviso.hidden = !(tipo === 'movil' && estado.gbMedido);
     if (!aviso.hidden) aviso.textContent = `Usaremos tu consumo medido: ${estado.gbMedido} GB al mes (más un 10 % de margen).`;
@@ -159,8 +167,11 @@
   if ('requestIdleCallback' in window) requestIdleCallback(cargar3d, { timeout: 1500 }); else setTimeout(cargar3d, 600);
   PC.datos.cargar().then(async d => {
     estado.catalogo = d.planes; estado.original = d.original; estado.origen = d.origen;
-    const ops = new Set(d.planes.map(p => p.operador)).size, m = d.planes.filter(p => p.tipo === 'movil').length;
-    document.getElementById('aviso-datos').textContent = `${m} planes de celular y ${d.planes.length - m} de internet de casa, de ${ops} empresas. Revisados el ${PC.util.fecha(d.fechaConsulta)}.`;
+    const ops = new Set(d.planes.map(p => p.operador)).size;
+    const m = d.planes.filter(p => p.tipo === 'movil').length;
+    const hCount = d.planes.filter(p => p.tipo === 'hogar').length;
+    const vCount = d.planes.filter(p => p.tipo === 'viaje').length;
+    document.getElementById('aviso-datos').textContent = `${m} planes de celular, ${hCount} de internet de casa y ${vCount} opciones para viajar, de ${ops} empresas. Revisados el ${PC.util.fecha(d.fechaConsulta)}.`;
     try { PC.escena.montar(d.planes, d.fechaConsulta); } catch (e) { /* decorativa */ }
     await PC.cuenta.iniciar(); await PC.favoritos.cargar();
     window.PC_ESTADO = estado; // útil para pruebas

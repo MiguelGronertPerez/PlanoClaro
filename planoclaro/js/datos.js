@@ -23,11 +23,13 @@ PC.datos = {
     const num = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
     if (!p || typeof p !== 'object') return ['Formato inválido'];
     if (!txt(p.id, 60) || !/^[a-z0-9-]+$/.test(p.id)) e.push('id: solo minúsculas, números y guiones');
-    if (p.tipo !== 'movil' && p.tipo !== 'hogar') e.push('tipo: movil u hogar');
+    if (!['movil', 'hogar', 'viaje'].includes(p.tipo)) e.push('tipo: movil, hogar o viaje');
     if (!txt(p.operador, 40)) e.push('operador: obligatorio');
     if (!txt(p.nombre, 80)) e.push('nombre: obligatorio');
-    if (!num(p.precioRegular, 1, 2000)) e.push('precio regular: entre S/ 1 y S/ 2000');
-    if (p.precioPromo != null && !num(p.precioPromo, 0, 2000)) e.push('precio promo: número o vacío');
+    const maxPrecio = p.tipo === 'viaje' ? 5000 : 2000;
+    const minPrecio = p.tipo === 'viaje' ? 0 : 1;
+    if (!num(p.precioRegular, minPrecio, maxPrecio)) e.push(`precio regular: entre S/ ${minPrecio} y S/ ${maxPrecio}`);
+    if (p.precioPromo != null && !num(p.precioPromo, 0, maxPrecio)) e.push('precio promo: número o vacío');
     if (p.precioPromo != null && !num(p.mesesPromo, 1, 24)) e.push('meses de promoción: 1 a 24');
     if (p.tipo === 'movil' && p.gbAltaVelocidad != null && !num(p.gbAltaVelocidad, 0, 5000)) e.push('GB: número o vacío (ilimitado)');
     if (p.tipo === 'hogar' && !num(p.velocidadMbps, 1, 100000)) e.push('velocidad Mbps: obligatoria');
@@ -35,9 +37,22 @@ PC.datos = {
     if (!p.verificacion || !this.VERIF.includes(p.verificacion.precio)) e.push('verificación del precio: oficial, secundaria, no_verificado o en_conflicto');
     return e;
   },
+  normalizar(p) {
+    if (p && p.tipo === 'viaje') {
+      return {
+        ...p,
+        precioRegular: p.precioRegular != null ? p.precioRegular : (p.precioPEN != null ? p.precioPEN : 0),
+        precioPromo: p.precioPromo ?? null,
+        mesesPromo: p.mesesPromo ?? 0,
+        costoInstalacion: p.costoInstalacion ?? 0
+      };
+    }
+    return p;
+  },
   validar(d, origen) {
     if (!d || !Array.isArray(d.planes)) throw new Error('Catálogo con formato inválido.');
-    const planes = d.planes.filter(p => this.errores(p).length === 0);
+    const todos = [...d.planes, ...(Array.isArray(d.planesViaje) ? d.planesViaje : [])].map(p => this.normalizar(p));
+    const planes = todos.filter(p => this.errores(p).length === 0);
     return { ...d, planes, origen };
   }
 };

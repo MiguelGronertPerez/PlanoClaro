@@ -269,14 +269,26 @@ PC.asistente = {
     },
     {
       id: 'roaming',
-      claves: ['roaming', 'viaje', 'viajar', 'extranjero', 'fuera del peru', 'llamadas internacionales', 'otro pais', 'eeuu'],
-      pregunta: '¿Puedo usar mi plan si viajo fuera del Perú?',
+      claves: ['roaming', 'viaje', 'viajar', 'extranjero', 'fuera del peru', 'llamadas internacionales', 'otro pais', 'eeuu', 'esim', 'holafly', 'pillofon', 'airalo', 'nomad', 'starlink'],
+      pregunta: '¿Qué internet conviene si viajo o voy a zonas sin señal?',
       r: [
-        'Muchos planes de Claro, Entel y Movistar incluyen roaming en países de América.',
-        'Te permite usar tus gigas y minutos fuera del Perú sin comprar otro chip.',
-        'Antes de viajar, consulta con tu empresa si tu destino está incluido.'
+        'Tienes tres opciones: eSIM internacional (Pillofon, Airalo, Nomad, Holafly), roaming de tu operador (Claro o Entel) o satelital (Starlink / Entel Direct to Cell).',
+        'Si solo usas mapas y mensajes, una eSIM desde S/ 29 suele ser más barata que pagar roaming diario.',
+        'Si vas a trabajar con laptop, revisa que permita hotspot (Airalo, Nomad, Pillofon 5 GB o Starlink sí permiten).'
       ],
       sugiere: ['gb', 'operador_claro', 'operador_entel']
+    },
+    {
+      id: 'turismo_destinos',
+      claves: ['destinos', 'turismo', 'viajar en peru', 'machu picchu', 'cusco', 'arequipa', 'iquitos', 'hospedaje', 'hotel', 'hostal', 'donde quedarse'],
+      pregunta: '¿Dónde veo destinos turísticos y hospedajes en el Perú?',
+      r: [
+        'En la barra superior tienes las secciones «Destinos» y «Hospedajes».',
+        'Destinos incluye costos referenciales de entradas, transporte y mejor época para visitar 8 regiones del Perú.',
+        'Hospedajes reúne empresas peruanas desde S/ 35 por noche (hostales) hasta lodges 5 estrellas exclusivos.'
+      ],
+      accion: 'destinos',
+      sugiere: ['roaming', 'suspension']
     },
     {
       id: 'suspension',

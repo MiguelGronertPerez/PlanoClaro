@@ -23,9 +23,17 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#9a9ca1 var(--fondo);scroll-padding-top:6rem}
 body{margin:0;font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;font-size:calc(var(--t-cuerpo) * var(--escala-texto, 1));line-height:1.6;color:var(--tinta);
   background:var(--fondo);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
-/* Luz ambiental: dos manchas de luz blanca sobre el gris (profundidad sin color). */
-body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
-  background:radial-gradient(40vmax 30vmax at 78% 8%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(36vmax 28vmax at 8% 92%,#fff 0,rgba(255,255,255,0) 70%)}
+/* Luz ambiental + fotografía sutil detrás del vidrio en toda la aplicación (contraste AAA garantizado por el velo). */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(180deg,rgba(242,243,245,.82) 0%,rgba(242,243,245,.90) 50%,rgba(242,243,245,.96) 100%),url("../img/fondo-ciudad.jpg");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  transition:opacity var(--d-paso) var(--ease-out)}
+body[data-vista=destinos]::before{
+  background-image:linear-gradient(180deg,rgba(242,243,245,.78) 0%,rgba(242,243,245,.90) 55%,rgba(242,243,245,.96) 100%),url("../img/banner-destinos.jpg")}
+body[data-vista=hospedajes]::before{
+  background-image:linear-gradient(180deg,rgba(242,243,245,.78) 0%,rgba(242,243,245,.90) 55%,rgba(242,243,245,.96) 100%),url("../img/banner-hospedajes.jpg")}
+body[data-servicio-activo=viaje]::before{
+  background-image:linear-gradient(180deg,rgba(242,243,245,.80) 0%,rgba(242,243,245,.91) 55%,rgba(242,243,245,.96) 100%),url("../img/banner-viajes.jpg")}
 ::selection{background:var(--tinta);color:#fff}
 input,textarea{caret-color:var(--tinta)}
 a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.22em}
@@ -1121,34 +1129,419 @@ html{overflow-x:clip}
   box-shadow: var(--sombra-2);
 }
 
-/* Banners gráficos con acento visual en módulos */
+/* Banners gráficos con fotografía real y velo de contraste en módulos */
 .banner-modulo-visual {
-  background: linear-gradient(135deg, #ffffff 0%, var(--acento-suave) 100%);
-  border: 1px solid var(--acento-borde);
-  border-radius: 18px;
-  padding: 1.2rem 1.6rem;
-  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.86) 52%, rgba(255,255,255,.35) 100%), url("../img/fondo-ciudad.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio);
+  padding: clamp(1.3rem, 3vw, 2rem);
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.2rem;
+  min-height: 140px;
   box-shadow: var(--sombra-1);
 }
+#vista-destinos .banner-modulo-visual {
+  background-image: linear-gradient(100deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.84) 48%, rgba(255,255,255,.18) 100%), url("../img/banner-destinos.jpg");
+}
+#vista-hospedajes .banner-modulo-visual {
+  background-image: linear-gradient(100deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.84) 48%, rgba(255,255,255,.18) 100%), url("../img/banner-hospedajes.jpg");
+}
+.banner-modulo-visual--viaje {
+  background-image: linear-gradient(100deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.84) 48%, rgba(255,255,255,.18) 100%), url("../img/banner-viajes.jpg");
+}
+.banner-modulo-visual__txt {
+  max-width: 52ch;
+}
 .banner-modulo-visual__txt h3 {
-  font-size: 1.2rem;
+  font-size: clamp(1.15rem, 1.05rem + .4vw, 1.38rem);
   color: var(--tinta);
-  margin-bottom: .25rem;
+  margin-bottom: .3rem;
 }
 .banner-modulo-visual__txt p {
-  font-size: .92rem;
+  font-size: .95rem;
   color: var(--tinta-2);
 }
 .banner-modulo-visual__grafico {
-  font-size: 2.4rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid var(--linea);
+  display: grid;
+  place-items: center;
+  color: var(--tinta);
   flex-shrink: 0;
+  box-shadow: var(--sombra-1);
 }
 
+/* ═══════════════════════════════════════════════════
+   TURISMO — Destinos y Hospedajes
+   ═══════════════════════════════════════════════════ */
 
+/* Grid de tarjetas de turismo */
+.turismo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
 
+/* Tarjeta base turismo */
+.turismo-card {
+  position: relative;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  transition: box-shadow var(--d-ui) var(--ease-out), transform var(--d-press) var(--ease-out);
+  animation: entrar 400ms var(--ease-out) calc(var(--i,0) * 60ms) both;
+}
+.turismo-card__brillo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .turismo-card:hover { box-shadow: var(--sombra-2); transform: translateY(-2px); }
+}
+
+/* Cabecera de tarjeta turismo */
+.turismo-card__cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+}
+.turismo-card__icono {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 14px;
+  background: var(--fondo-2);
+  border: 1px solid var(--linea);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--tinta);
+}
+.turismo-card__titulo {
+  font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem);
+  font-weight: 680;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  margin-bottom: .15rem;
+}
+.turismo-card__region {
+  font-size: .9rem;
+  color: var(--tinta-3);
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+.turismo-card__region .ico { width: 1em; height: 1em; }
+.turismo-card__desc {
+  font-size: .95rem;
+  color: var(--tinta-2);
+  line-height: 1.55;
+}
+
+/* Meses recomendados */
+.turismo-card__meses {
+  font-size: .9rem;
+  background: rgba(11,11,12,.04);
+  border-radius: var(--radio-chico);
+  padding: .5rem .75rem;
+  color: var(--tinta-2);
+}
+
+/* Details desplegables */
+.turismo-card__detalle {
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico);
+  padding: .5rem .75rem;
+  font-size: .9rem;
+}
+.turismo-card__detalle summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tinta);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem 0;
+}
+.turismo-card__detalle summary::-webkit-details-marker { display: none; }
+.turismo-card__detalle summary::after { content: ' ▾'; font-size: .8em; opacity: .6; }
+.turismo-card__detalle[open] summary::after { content: ' ▴'; }
+
+/* Lista simple */
+.turismo-card__lista { margin: .5rem 0 0 1rem; padding: 0; }
+.turismo-card__lista li { margin-bottom: .3rem; color: var(--tinta-2); }
+.turismo-card__lista--inline { display: flex; flex-wrap: wrap; gap: .35rem .7rem; list-style: none; margin: .4rem 0 0; padding: 0; }
+.turismo-card__lista--inline li { background: var(--fondo-2); border: 1px solid var(--linea); border-radius: 999px; padding: .15rem .65rem; font-size: .85rem; }
+
+/* Tabla de precios dentro de tarjeta */
+.turismo-precios {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .3rem .6rem;
+  margin: .5rem 0 0;
+  font-size: .88rem;
+}
+.turismo-precios dt { color: var(--tinta-2); align-self: start; }
+.turismo-precios dd { font-weight: 700; text-align: right; margin: 0; font-variant-numeric: tabular-nums; }
+.turismo-nota { font-weight: 400; color: var(--tinta-3); font-size: .8rem; display: block; margin-top: .1rem; white-space: normal; }
+
+/* Incluye */
+.turismo-card__incluye { font-size: .9rem; }
+.turismo-card__incluye strong { display: block; margin-bottom: .3rem; }
+
+/* Etiquetas */
+.turismo-card__etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
+.etiqueta {
+  font-size: .78rem;
+  font-weight: 600;
+  background: var(--fondo-2);
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  padding: .2rem .6rem;
+  color: var(--tinta-2);
+}
+
+/* Pie de tarjeta */
+.turismo-card__pie { margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--linea); }
+
+/* Chips de tipo destino (monocromo / vidrio) */
+.chip-tipo {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 650;
+  border-radius: 999px;
+  padding: .2rem .7rem;
+  margin-bottom: .4rem;
+  background: var(--fondo-2);
+  border: 1px solid var(--linea);
+  color: var(--tinta-2);
+}
+
+/* Rangos de hospedaje */
+.rangos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.2rem;
+}
+.rango-pill {
+  font-size: .82rem;
+  font-weight: 650;
+  border-radius: 999px;
+  padding: .28rem .85rem;
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta-2);
+}
+.rango-pill--eco   { border-color: var(--linea-fuerte); color: var(--tinta); }
+.rango-pill--mod   { background: var(--fondo-2); color: var(--tinta); }
+.rango-pill--sup   { border-color: var(--tinta); color: var(--tinta); }
+.rango-pill--excl  { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+
+/* Borde de acento en tarjeta hospedaje según rango */
+.turismo-card--eco  { border-left: 3px solid var(--linea-fuerte); }
+.turismo-card--mod  { border-left: 3px solid var(--tinta-3); }
+.turismo-card--sup  { border-left: 3px solid var(--tinta-2); }
+.turismo-card--excl { border-left: 4px solid var(--tinta); }
+
+/* Nota Yape/Plin */
+.nota--ok { color: var(--tinta); font-weight: 600; display: inline-flex; align-items: center; gap: .35rem; }
+.nota--ok .ico { width: 1.05em; height: 1.05em; }
+
+/* Resumen de rangos en la intro de hospedajes */
+.hospedaje-rangos-resumen { margin-bottom: .5rem; }
+
+/* Opciones de servicio: 2 o 4 botones responsive */
+.opciones-servicio {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   DESTINOS — Vista editorial Maestro + Detalle
+   ═══════════════════════════════════════════════════ */
+.destinos-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: .75rem;
+  margin-bottom: 1.4rem;
+}
+.destino-pill {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  border-radius: var(--radio-chico);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background-color var(--d-ui) var(--ease-out), border-color var(--d-ui) var(--ease-out), transform var(--d-press) var(--ease-out), box-shadow var(--d-ui) var(--ease-out);
+}
+.destino-pill:active { transform: scale(.97); }
+@media (hover:hover) and (pointer:fine) {
+  .destino-pill:not(.destino-pill--activo):hover { background: var(--blanco); border-color: var(--linea-fuerte); box-shadow: var(--sombra-1); }
+}
+.destino-pill--activo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+  box-shadow: var(--sombra-1);
+}
+.destino-pill__icono {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--fondo-2);
+  color: var(--tinta);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.destino-pill--activo .destino-pill__icono { background: rgba(255,255,255,.14); color: #fff; }
+.destino-pill__info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.destino-pill__nombre { font-weight: 650; font-size: .98rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.destino-pill__meta { font-size: .82rem; color: var(--tinta-3); margin-top: .15rem; font-variant-numeric: tabular-nums; }
+.destino-pill--activo .destino-pill__meta { color: rgba(255,255,255,.78); }
+.destino-pill__flecha { flex-shrink: 0; opacity: .45; transition: transform var(--d-ui) var(--ease-out), opacity var(--d-ui) var(--ease-out); }
+.destino-pill--activo .destino-pill__flecha { opacity: 1; transform: translateX(2px); }
+
+.destino-ficha { animation: entrar 280ms var(--ease-out) both; }
+.destino-detalle { margin-top: 0; display: flex; flex-direction: column; gap: 1.4rem; }
+.destino-detalle__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--linea);
+}
+.destino-detalle__titulo-wrap { max-width: 65ch; flex: 1 1 320px; }
+.destino-detalle__badges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .5rem; }
+.destino-detalle__badges .chip-tipo { margin-bottom: 0; }
+.destino-detalle__dato {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .88rem;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+.destino-detalle__dato .ico { width: 1.05em; height: 1.05em; }
+.destino-detalle__nombre { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem); margin-bottom: .5rem; }
+.destino-detalle__desc { color: var(--tinta-2); line-height: 1.55; }
+.destino-detalle__acciones { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.destino-detalle__acciones .boton { display: inline-flex; align-items: center; gap: .45rem; }
+
+.destino-meses { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.destino-meses__etq { font-size: .9rem; font-weight: 650; color: var(--tinta); }
+.destino-meses__fila { display: flex; flex-wrap: wrap; gap: .3rem; }
+.mes-chip {
+  font-size: .8rem;
+  font-weight: 560;
+  padding: .22rem .55rem;
+  border-radius: 8px;
+  border: 1px solid var(--linea);
+  color: var(--tinta-3);
+  background: transparent;
+}
+.mes-chip--activo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+  font-weight: 680;
+}
+
+.destino-detalle__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.2rem;
+}
+.destino-bloque {
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+}
+.destino-bloque__titulo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.05rem;
+  font-weight: 680;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--linea);
+}
+.destino-bloque__titulo .ico { width: 1.15em; height: 1.15em; color: var(--tinta-2); }
+
+.destino-atracciones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.destino-atracciones li { display: flex; align-items: baseline; gap: .65rem; font-size: .94rem; color: var(--tinta-2); line-height: 1.4; }
+.destino-atracciones__num { font-size: .78rem; font-weight: 700; color: var(--tinta-3); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+.costos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.costos-lista__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .8rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px dashed var(--linea);
+}
+.costos-lista__item:last-child { padding-bottom: 0; border-bottom: 0; }
+.costos-lista__texto { min-width: 0; flex: 1; }
+.costos-lista__concepto { display: block; font-size: .93rem; font-weight: 650; color: var(--tinta); line-height: 1.3; }
+.costos-lista__nota { font-size: .82rem; color: var(--tinta-3); margin-top: .2rem; line-height: 1.4; overflow-wrap: anywhere; }
+.costos-lista__monto {
+  font-weight: 700;
+  font-size: .96rem;
+  color: var(--tinta);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.destino-detalle__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+}
+.destino-detalle__pie .nota { margin-top: 0; }
 
 
