@@ -261,28 +261,49 @@ Bus de eventos centralizado en JavaScript que enlaza el medidor de consumo con e
 
 ## 12. Evidencias del Proyecto
 
-*(Las siguientes secciones corresponden a los espacios destinados para las capturas de pantalla reales del sistema desplegado)*:
+A continuación se presentan las capturas de pantalla reales de la plataforma PlanoClaro tomadas directamente durante su ejecución:
 
-* **Figura 1: Portada y bienvenida interactiva de PlanoClaro**  
-  Muestra la cabecera institucional, selector de servicios y el acceso al doble camino (búsqueda directa o cuestionario asistido).
-* **Figura 2: Menú de navegación principal y responsive**  
-  Accesos directos a Planes, Comparar (con contador dinámico), Ahorro, Reclamos y Medidor.
-* **Figura 3: Cuestionario de recomendación asistida**  
-  Preguntas de un toque con botones táctiles grandes, equivalencias de la vida diaria y barra de progreso.
-* **Figura 4: Catálogo unificado y filtros en tiempo real**  
-  Búsqueda instantánea, chips de operadores (Claro, Movistar, Entel, Bitel, Win, etc.) y rangos de presupuesto.
-* **Figura 5: Tarjeta detallada de plan con desglose a 12 meses**  
-  Visualización clara del precio con IGV, costo total anual, duración de oferta y botón para comparar.
-* **Figura 6: Comparador interactivo lado a lado**  
-  Vista comparativa de tres planes enfrentados simultáneamente.
-* **Figura 7: Calculadora de ahorro y detección de cobros indebidos**  
-  Ingreso del recibo actual y cálculo del ahorro proyectado al año.
-* **Figura 8: Generador formal de reclamos OSIPTEL**  
-  Redacción automatizada de solicitudes amparadas en la Ley 31207 (70 % de velocidad mínima o baja en 5 días).
-* **Figura 9: Módulo de internet para viajes, destinos y hospedajes**  
-  Información de conectividad satelital/eSIM y costos de viaje en el Perú.
-* **Figura 10: Visualización adaptable en teléfonos móviles (Mobile-First)**  
-  Evidencia de la adaptabilidad ergonómica en pantallas reducidas.
+### Figura 1: Portada y bienvenida interactiva de PlanoClaro
+Muestra la cabecera institucional, selector de servicios y el acceso al doble camino (búsqueda directa o cuestionario asistido).
+![Figura 1: Portada y bienvenida interactiva de PlanoClaro](planoclaro/capturas/figura1_inicio.png)
+
+### Figura 2: Menú de navegación principal y responsive
+Accesos directos a Planes, Comparar (con contador dinámico), Destinos, Hospedajes, Ahorro, Reclamos y Medidor.
+![Figura 2: Menú de navegación principal y responsive](planoclaro/capturas/figura2_menu.png)
+
+### Figura 3: Cuestionario de recomendación asistida
+Preguntas de un toque con botones táctiles grandes, equivalencias de la vida diaria y barra de progreso.
+![Figura 3: Cuestionario de recomendación asistida](planoclaro/capturas/figura3_cuestionario.png)
+
+### Figura 4: Catálogo unificado y filtros en tiempo real
+Búsqueda instantánea, chips de operadores (Claro, Movistar, Entel, Bitel, Win, etc.) y rangos de presupuesto.
+![Figura 4: Catálogo unificado y filtros en tiempo real](planoclaro/capturas/figura4_catalogo.png)
+
+### Figura 5: Tarjeta detallada de plan con desglose a 12 meses
+Visualización clara del precio con IGV, costo total anual, duración de oferta y botón para comparar.
+![Figura 5: Tarjeta detallada de plan con desglose a 12 meses](planoclaro/capturas/figura5_tarjeta.png)
+
+### Figura 6: Comparador interactivo lado a lado
+Vista comparativa de tres planes enfrentados simultáneamente.
+![Figura 6: Comparador interactivo lado a lado](planoclaro/capturas/figura6_comparador.png)
+
+### Figura 7: Calculadora de ahorro y detección de cobros indebidos
+Ingreso del recibo actual y cálculo del ahorro proyectado al año.
+![Figura 7: Calculadora de ahorro y detección de cobros indebidos](planoclaro/capturas/figura7_ahorro.png)
+
+### Figura 8: Generador formal de reclamos OSIPTEL
+Redacción automatizada de solicitudes amparadas en la Ley 31207 (70 % de velocidad mínima o baja en 5 días).
+![Figura 8: Generador formal de reclamos OSIPTEL](planoclaro/capturas/figura8_reclamos.png)
+
+### Figura 9: Módulo de internet para viajes, destinos y hospedajes
+Información de conectividad satelital/eSIM y costos de viaje en el Perú.
+![Figura 9: Módulo de internet para viajes, destinos y hospedajes](planoclaro/capturas/figura9_viajes.png)
+
+### Figura 10: Visualización adaptable en teléfonos móviles (Mobile-First)
+Evidencia de la adaptabilidad ergonómica en pantallas reducidas (390 × 844 px) con la barra deslizable y botones accesibles.
+<div align="center">
+  <img src="planoclaro/capturas/figura10_movil.png" alt="Figura 10: Visualización adaptable en teléfonos móviles" width="360" />
+</div>
 
 ---
 

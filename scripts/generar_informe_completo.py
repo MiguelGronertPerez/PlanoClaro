@@ -839,58 +839,78 @@ def create_report():
 
     evidencias_lista = [
         ("Figura 1: Página principal y portada de PlanoClaro", 
-         "Muestra la cabecera institucional, el selector de tipo de servicio (móvil, hogar, viajes), el mensaje de bienvenida y el doble camino de decisión (exploración en 1 paso o cuestionario guiado en 2 pasos)."),
+         "Muestra la cabecera institucional, el selector de tipo de servicio (móvil, hogar, viajes), el mensaje de bienvenida y el doble camino de decisión (exploración en 1 paso o cuestionario guiado en 2 pasos).",
+         "figura1_inicio.png"),
         
         ("Figura 2: Menú de navegación principal y responsive", 
-         "Vista del menú de navegación superior con sus accesos directos: Planes, Comparar (con contador dinámico), Ahorro, Reclamos, Medidor y Acceso con Google."),
+         "Vista del menú de navegación superior con sus accesos directos: Planes, Comparar (con contador dinámico), Destinos, Hospedajes, Ahorro, Reclamos y Medidor.",
+         "figura2_menu.png"),
         
         ("Figura 3: Cuestionario interactivo de recomendación asistida", 
-         "Captura de una de las preguntas del cuestionario de un toque por pantalla, con botones ergonómicos, equivalencias cotidianas e indicador visual de progreso."),
+         "Captura de una de las preguntas del cuestionario de un toque por pantalla, con botones ergonómicos, equivalencias cotidianas e indicador visual de progreso.",
+         "figura3_cuestionario.png"),
         
         ("Figura 4: Catálogo unificado de planes con filtros dinámicos", 
-         "Pantalla de resultados mostrando la barra de búsqueda en tiempo real, los chips de filtrado por empresa (Claro, Movistar, Entel, Bitel, Win, etc.), rangos de precio y las tarjetas de planes."),
+         "Pantalla de resultados mostrando la barra de búsqueda en tiempo real, los chips de filtrado por empresa (Claro, Movistar, Entel, Bitel, Win, etc.), rangos de precio y las tarjetas de planes.",
+         "figura4_catalogo.png"),
         
         ("Figura 5: Tarjeta detallada de plan con desglose a 12 meses", 
-         "Detalle de la tarjeta de un plan donde se aprecia el precio con IGV, costo acumulado anual, duración de la oferta, velocidad simétrica y botón para añadir al comparador."),
+         "Detalle de la tarjeta de un plan donde se aprecia el precio con IGV, costo acumulado anual, duración de la oferta, velocidad simétrica y botón para añadir al comparador.",
+         "figura5_tarjeta.png"),
         
         ("Figura 6: Comparador interactivo lado a lado", 
-         "Vista comparativa de tres planes enfrentados simultáneamente, destacando mediante barras visuales las diferencias de precio, gigas y velocidad garantizada."),
+         "Vista comparativa de tres planes enfrentados simultáneamente, destacando mediante barras visuales las diferencias de precio, gigas y velocidad garantizada.",
+         "figura6_comparador.png"),
         
         ("Figura 7: Calculadora de ahorro y detección de cobros ocultos", 
-         "Interfaz del formulario donde el usuario ingresa el pago de su factura actual y recibe el cálculo del ahorro estimado al año, junto con alertas sobre cargos indebidos de routers."),
+         "Interfaz del formulario donde el usuario ingresa el pago de su factura actual y recibe el cálculo del ahorro estimado al año, junto con alertas sobre cargos indebidos de routers.",
+         "figura7_ahorro.png"),
         
         ("Figura 8: Generador formal de reclamos y solicitudes OSIPTEL", 
-         "Módulo que redacta automáticamente cartas con base en la Ley 31207 para exigir la garantía del 70 % de velocidad o tramitar la baja del servicio en 5 días hábiles."),
+         "Módulo que redacta automáticamente cartas con base en la Ley 31207 para exigir la garantía del 70 % de velocidad o tramitar la baja del servicio en 5 días hábiles.",
+         "figura8_reclamos.png"),
         
         ("Figura 9: Módulo de internet para viajes, destinos y hospedajes", 
-         "Visualización de las secciones complementarias de turismo y conectividad en ruta, con costos reales de viaje y opciones de alojamiento en el Perú."),
+         "Visualización de las secciones complementarias de turismo y conectividad en ruta, con costos reales de viaje y opciones de alojamiento en el Perú.",
+         "figura9_viajes.png"),
         
         ("Figura 10: Visualización y adaptabilidad en dispositivo móvil (Mobile-First)", 
-         "Captura de la plataforma ejecutándose en un teléfono móvil inteligente, evidenciando el diseño adaptable, tipografía legible y botones táctiles accesibles."),
+         "Captura de la plataforma ejecutándose en un teléfono móvil inteligente (390 × 844 px), evidenciando la nueva barra horizontal deslizable, tipografía legible y botones táctiles accesibles.",
+         "figura10_movil.png"),
     ]
 
-    for tit_fig, desc_fig in evidencias_lista:
+    capturas_dir = os.path.join(os.path.dirname(__file__), "..", "planoclaro", "capturas")
+
+    for tit_fig, desc_fig, arch_img in evidencias_lista:
         add_p(tit_fig, bold_prefix="", italic=True)
+        img_path = os.path.join(capturas_dir, arch_img)
         
-        # Tabla placeholder para captura de imagen
-        t_box = doc.add_table(rows=1, cols=1)
-        t_box.alignment = WD_TABLE_ALIGNMENT.CENTER
-        cell_box = t_box.rows[0].cells[0]
-        cell_box.width = Inches(6.0)
-        set_cell_background(cell_box, "F0F4F8")
-        set_cell_margins(cell_box, top=200, bottom=200, left=200, right=200)
+        if os.path.exists(img_path):
+            p_img = doc.add_paragraph()
+            p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_img.paragraph_format.space_before = Pt(4)
+            p_img.paragraph_format.space_after = Pt(4)
+            ancho = Inches(2.9) if "movil" in arch_img else Inches(5.8)
+            p_img.add_run().add_picture(img_path, width=ancho)
+        else:
+            t_box = doc.add_table(rows=1, cols=1)
+            t_box.alignment = WD_TABLE_ALIGNMENT.CENTER
+            cell_box = t_box.rows[0].cells[0]
+            cell_box.width = Inches(6.0)
+            set_cell_background(cell_box, "F0F4F8")
+            set_cell_margins(cell_box, top=150, bottom=150, left=150, right=150)
+            p_box = cell_box.paragraphs[0]
+            p_box.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            r_box = p_box.add_run(f"[ {tit_fig.split(':')[0]} ]\n")
+            r_box.bold = True
+            r_box.font.color.rgb = COLOR_SECUNDARIO
         
-        p_box = cell_box.paragraphs[0]
-        p_box.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r_box = p_box.add_run(f"[ INSERTAR CAPTURA DE PANTALLA AQUÍ: {tit_fig.split(':')[0]} ]\n")
-        r_box.bold = True
-        r_box.font.color.rgb = COLOR_SECUNDARIO
-        r_sub = p_box.add_run(desc_fig)
-        r_sub.font.size = Pt(9.5)
-        r_sub.italic = True
-        
-        p_espacio = doc.add_paragraph()
-        p_espacio.paragraph_format.space_after = Pt(10)
+        p_desc = doc.add_paragraph()
+        p_desc.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_desc.paragraph_format.space_after = Pt(12)
+        r_desc = p_desc.add_run(f"Nota: {desc_fig}")
+        r_desc.font.size = Pt(9.5)
+        r_desc.italic = True
 
     doc.add_page_break()
 
@@ -1051,7 +1071,11 @@ def create_report():
 
     output_path = "Informe_Final_PlanoClaro_UCSS.docx"
     doc.save(output_path)
+    
+    subfolder_path = os.path.join("planoclaro", "Informe_Final_PlanoClaro_UCSS.docx")
+    doc.save(subfolder_path)
     print(f"Documento Word guardado exitosamente en: {os.path.abspath(output_path)}")
+    print(f"Documento Word guardado exitosamente en: {os.path.abspath(subfolder_path)}")
 
 if __name__ == "__main__":
     create_report()

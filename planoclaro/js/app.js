@@ -14,7 +14,13 @@
     vistas.forEach(v => { document.getElementById('vista-' + v).hidden = v !== nombre; });
     document.body.dataset.vista = nombre;
     document.body.dataset.servicioActivo = (nombre === 'cuestionario' || nombre === 'resultados') ? (estado.tipo || '') : '';
-    document.querySelectorAll('.nav__btn[data-ir]').forEach(b => b.toggleAttribute('aria-current', b.dataset.ir === nombre));
+    document.querySelectorAll('.nav__btn[data-ir]').forEach(b => {
+      const activo = b.dataset.ir === nombre || (nombre === 'resultados' && b.dataset.ir === 'catalogo-directo');
+      b.toggleAttribute('aria-current', activo);
+      if (activo && b.scrollIntoView && window.innerWidth <= 768) {
+        try { b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+    });
     const sec = document.getElementById('vista-' + nombre);
     sec.classList.remove('vista--entra'); void sec.offsetWidth; sec.classList.add('vista--entra');
     window.scrollTo(0, 0);
@@ -175,8 +181,30 @@
     try { PC.escena.montar(d.planes, d.fechaConsulta); } catch (e) { /* decorativa */ }
     await PC.cuenta.iniciar(); await PC.favoritos.cargar();
     window.PC_ESTADO = estado; // útil para pruebas
-    const destino = location.hash.slice(1);
-    if (vistas.includes(destino) && !['cuestionario', 'resultados'].includes(destino)) mostrar(destino);
+    const qp = new URLSearchParams(location.search).get('vista');
+    if (qp === 'cuestionario') {
+      iniciarCuestionario('movil');
+    } else if (qp === 'resultados') {
+      estado.tipo = 'movil';
+      PC.vista.render('movil', {
+        necesidad: { gb: 30, mbps: 100 },
+        presupuestoRelajado: false,
+        opciones: estado.catalogo.filter(p => p.tipo === 'movil').slice(0, 6).map((plan, i) => ({ plan, clave: i === 0 ? 'eco' : (i === 1 ? 'eq' : 'alto'), titulo: plan.nombre })),
+        descartados: [],
+        esCatalogoDirecto: true
+      });
+      mostrar('resultados', 't-resultados');
+    } else if (qp === 'comparar') {
+      const p = estado.catalogo.filter(x => x.tipo === 'movil');
+      if (p.length >= 2) {
+        PC.carrito.alternar(p[0].id, estado.catalogo);
+        PC.carrito.alternar(p[1].id, estado.catalogo);
+      }
+      mostrar('comparar');
+    } else {
+      const destino = location.hash.slice(1);
+      if (vistas.includes(destino) && !['cuestionario', 'resultados'].includes(destino)) mostrar(destino);
+    }
   }).catch(err => {
     document.getElementById('aviso-datos').textContent = 'Error: ' + err.message;
     document.querySelectorAll('[data-servicio]').forEach(b => { b.disabled = true; });

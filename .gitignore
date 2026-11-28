@@ -18,9 +18,6 @@ desktop.ini
 .vscode/
 .idea/
 
-# Capturas temporales
-capturas/
-
 # Variables de entorno locales
 .env
 .env.local
